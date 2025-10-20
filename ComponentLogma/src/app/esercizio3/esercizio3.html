@@ -1,0 +1,29 @@
+<h2>Elenco Studenti</h2>
+
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Voto</th>
+      <th>Azioni</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let studente of studenti; let i = index">
+      <td>{{ studente.nome }}</td>
+      <td>{{ studente.voto }}</td>
+      <td>
+        <button (click)="rimuoviStudente(i)">Rimuovi</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div>
+  <h3>Aggiungi studente</h3>
+  <input type="text" placeholder="Nome" [(ngModel)]="nuovoNome" />
+  <input type="number" placeholder="Voto" [(ngModel)]="nuovoVoto" min="0" max="10" />
+
+  <button (click)="aggiungiStudente()" [disabled]="!nuovoNome || nuovoVoto === null">Aggiungi</button>
+</div>
+
